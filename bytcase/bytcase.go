@@ -622,7 +622,7 @@ func Index(s, substr []byte) int {
 		//    cutover to Rabin-Karp?
 		//  * We should skip this check if s is small
 		//
-		if bytealg.NativeIndex && n <= 32 && nonLetterASCII(substr) {
+		if bytealg.NativeIndex && n < 32 && nonLetterASCII(substr) {
 			return bytealg.Index(s, substr)
 		}
 		// TODO: tune this
